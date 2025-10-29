@@ -71,7 +71,7 @@ const LoginPage = () => {
     const password = values.password
 
     if (email === 'test@ai-ivr.com' && password === 'test@123') {
-      router.push('/dashboard')
+      router.push('/voice-calling')
     } else {
       alert('Invalid email or password. Please try again.')
     }

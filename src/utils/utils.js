@@ -67,7 +67,7 @@ const callGroqApi = async (question) => {
   };
 
   const headers = {
-    "Authorization": "Bearer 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",
+    "Authorization": `Bearer ${process.env.GROQ_API_KEY || 'YOUR_GROQ_API_KEY_HERE'}`,
     "Content-Type": "application/json"
   };
 

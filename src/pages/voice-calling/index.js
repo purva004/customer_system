@@ -4,12 +4,11 @@ import ActiveCallDetail from "../../@core/layouts/components/ActiveCallDetail";
 import Button from "../../@core/layouts/components//base/Button";
 import Vapi from "@vapi-ai/web";
 import { isPublicKeyMissingError } from "../../utils";
-import Grid from '@mui/material/Grid'
-import { firstMessage, name, prompt } from "../../utils/CONSTANTS";
+import Grid from '@mui/material/Grid';
 
 
-// Put your Vapi Public Key below.
-const vapi = new Vapi("31d08a01-0e53-4b1a-807b-c4918807d5e6");
+// Your Vapi Public Key
+const vapi = new Vapi("9a05e800-6a2e-456b-a8c3-270f0495a201");
 
 const App = () => {
   const [connecting, setConnecting] = useState(false);
@@ -17,6 +16,7 @@ const App = () => {
 
   const [assistantIsSpeaking, setAssistantIsSpeaking] = useState(false);
   const [volumeLevel, setVolumeLevel] = useState(0);
+  const [userIsSpeaking, setUserIsSpeaking] = useState(false);
 
   const { showPublicKeyInvalidMessage, setShowPublicKeyInvalidMessage } = usePublicKeyInvalid();
 
@@ -46,6 +46,14 @@ const App = () => {
 
     vapi.on("volume-level", (level) => {
       setVolumeLevel(level);
+    });
+
+    vapi.on("user-speech-start", () => {
+      setUserIsSpeaking(true);
+    });
+
+    vapi.on("user-speech-end", () => {
+      setUserIsSpeaking(false);
     });
 
     vapi.on("error", (error) => {
@@ -85,13 +93,14 @@ const App = () => {
       >
         {!connected ? (
           <Button
-            label="Call Customer Support Front Desk"
+            label="Call Customer Support"
             onClick={startCallInline}
             isLoading={connecting}
           />
         ) : (
           <ActiveCallDetail
             assistantIsSpeaking={assistantIsSpeaking}
+            userIsSpeaking={userIsSpeaking}
             volumeLevel={volumeLevel}
             onEndCallClick={endCall}
           />
@@ -104,8 +113,8 @@ const App = () => {
 };
 
 const assistantOptions = {
-  name: name,
-  firstMessage: firstMessage,
+  name: "Telecom Customer Support",
+  firstMessage: "Hello! Thank you for calling our telecom customer support. How can I assist you today?",
   transcriber: {
     provider: "deepgram",
     model: "nova-2",
@@ -117,11 +126,11 @@ const assistantOptions = {
   },
   model: {
     provider: "openai",
-    model: "gpt-4",
+    model: "gpt-3.5-turbo",
     messages: [
       {
         role: "system",
-        content: prompt
+        content: "You are a professional and helpful customer support representative for a telecom company. Help customers with mobile plans, billing questions, network issues, and technical support. Be professional, patient, and provide clear solutions. Keep responses concise and conversational since this is a voice interaction."
       },
     ],
   },

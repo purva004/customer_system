@@ -15,37 +15,14 @@ import ChatIcon from '@mui/icons-material/Chat';
 const navigation = () => {
   return [
     {
-      title: '',
-      icon: CubeOutline,
-      path: '/'
-    },
-    {
-      title: 'Voice-Chat',
+      title: 'Voice Chat',
       icon: CubeOutline,
       path: '/voice-calling'
-    },
-    {
-      title: 'Dashboard',
-      icon: HomeOutline,
-      path: '/dashboard'
-    },
-    {
-      title: 'Chat App',
-      icon: ChatIcon,
-      path: '/chat',
-    },
-    {
-      title: 'Call Logs',
-      icon: CallIcon,
-      path: '/call-logs',
     },
     {
       title: 'Account Settings',
       icon: AccountCogOutline,
       path: '/account-settings'
-    },
-    {
-      sectionTitle: 'Pages'
     },
 
     // {

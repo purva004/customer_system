@@ -88,18 +88,18 @@ const TabAccount = () => {
           </Grid>
 
           <Grid item xs={12} sm={6}>
-            <TextField fullWidth label='Username' placeholder='vinaydanidhariya' defaultValue='vinaydanidhariya' />
+            <TextField fullWidth label='Username' placeholder='purvapatil' defaultValue='purvapatil' />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <TextField fullWidth label='Name' placeholder='vinay danidhariya' defaultValue='vinay danidhariya' />
+            <TextField fullWidth label='Name' placeholder='Purva Patil' defaultValue='Purva Patil' />
           </Grid>
           <Grid item xs={12} sm={6}>
             <TextField
               fullWidth
               type='email'
               label='Email'
-              placeholder='vinaydanidhariya@gmail.com'
-              defaultValue='vinaydanidhariya@gmail.com'
+              placeholder='purva.patil@gmail.com'
+              defaultValue='purva.patil@gmail.com'
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -125,7 +125,7 @@ const TabAccount = () => {
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <TextField fullWidth label='Company' placeholder='ABC Pvt. Ltd.' defaultValue='ABC Pvt. Ltd.' />
+            <TextField fullWidth label='Company' placeholder='Purva Technologies' defaultValue='Purva Technologies' />
           </Grid>
 
           {openAlert ? (
